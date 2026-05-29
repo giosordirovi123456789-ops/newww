@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #fffdfa;
+    color: #5d5f79;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1110px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #5d5f79;
+    margin-left: 40px;
+    font-size: 15px;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+.nav a:hover {
+    color: #f15e50;
+}
+
+.menu-btn, .overlay {
+    display: none;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 300px;
+    background-image: url('images/image-web-3-desktop.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: #00001a;
+    line-height: 1;
+}
+
+.hero-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hero-details p {
+    line-height: 1.7;
+    font-size: 15px;
+    color: #5d5f79;
+}
+
+.read-more-btn {
+    background-color: #f15e50;
+    color: #fffdfa;
+    border: none;
+    padding: 16px 36px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 4.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.read-more-btn:hover {
+    background-color: #00001a;
+}
+
+.sidebar-new {
+    background-color: #00001a;
+    color: #fffdfa;
+    padding: 32px 24px;
+}
+
+.sidebar-title {
+    color: #e9ab53;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.sidebar-item {
+    padding: 30px 0;
+}
+
+.sidebar-item:not(:last-child) {
+    border-bottom: 1px solid #5d5f79;
+}
+
+.sidebar-item h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #fffdfa;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.sidebar-item h3:hover {
+    color: #e9ab53;
+}
+
+.sidebar-item p {
+    color: #c5c6ef;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.top-articles {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.article-card {
+    display: flex;
+    gap: 24px;
+}
+
+.article-img {
+    width: 100px;
+    height: 128px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.thumb-1 { background-image: url('images/image-retro-pcs.jpg'); }
+.thumb-2 { background-image: url('images/image-top-laptops.jpg'); }
+.thumb-3 { background-image: url('images/image-gaming-growth.jpg'); }
+
+.article-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.article-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #c5c6ef;
+    line-height: 1;
+}
+
+.article-info h4 {
+    color: #00001a;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.article-info h4:hover {
+    color: #f15e50;
+}
+
+.article-info p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .header {
+        margin-bottom: 32px;
+    }
+
+    .menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 100;
+    }
+
+    .menu-btn .icon-close {
+        display: none;
+    }
+
+    .menu-btn.active .icon-open {
+        display: none;
+    }
+
+    .menu-btn.active .icon-close {
+        display: block;
+    }
+
+    .nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        background-color: #fffdfa;
+        width: 68%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 140px 30px;
+        gap: 24px;
+        transition: right 0.3s ease-in-out;
+        z-index: 95;
+    }
+
+    .nav.active {
+        right: 0;
+    }
+
+    .nav a {
+        margin-left: 0;
+        font-size: 18px;
+        color: #00001a;
+        font-weight: 700;
+    }
+
+    .overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 26, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 90;
+    }
+
+    .overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+        gap: 64px;
+        margin-bottom: 64px;
+    }
+
+    .hero-image {
+        background-image: url('images/image-web-3-mobile.jpg');
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .hero-details p {
+        margin-bottom: 24px;
+    }
+
+    .top-articles {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
